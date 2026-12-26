@@ -1,0 +1,15 @@
+/build/
+/dist/
+/webview2-x64.cab
+/webview2-x64.cab.download
+__pycache__/
+.venv/
+venv/
+*.py[cod]
+*.spec
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+*.log

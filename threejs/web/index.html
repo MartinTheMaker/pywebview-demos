@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiralgarten</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #09191c; color: #fff5da; font: 16px/1.5 system-ui;
+         display: grid; grid-template-columns: 310px 1fr; min-height: 100vh }
+  aside { padding: 32px; align-self: center }
+  small, output { font: 14px Consolas, monospace; color: #ffc477 }
+  h1 { font: 44px Georgia, serif; margin: 16px 0 }
+  p { color: #b4ccca }
+  label { display: block; margin-top: 24px }
+  output { float: right; line-height: 24px }
+  input { width: 100%; margin: 12px 0; accent-color: #ffc477 }
+  button { background: transparent; color: inherit; border: 1px solid #587372;
+           padding: 10px 14px; border-radius: 8px; cursor: pointer; font: inherit }
+  button:first-of-type { background: #ffc477; color: #09191c; border-color: transparent }
+  button:hover { border-color: white }
+  main { position: relative; background: radial-gradient(ellipse, #174044, #09191c 72%) }
+  canvas { position: absolute; width: 100%; height: 100%; touch-action: none; cursor: grab }
+  canvas:active { cursor: grabbing }
+  #status { font-size: 14px }
+  @media(max-width: 760px) {
+    body { grid-template-columns: 1fr }
+    main { grid-row: 1; height: 48vh }
+    aside { padding: 16px 24px }
+    h1 { font-size: 32px; margin: 4px 0 }
+    label { margin-top: 8px }
+  }
+</style>
+<aside>
+  <small>PYTHON × THREE.JS</small>
+  <h1>Spiralgarten</h1>
+  <p>Python setzt jede Kugel um denselben Winkel weiter. Schon ein halbes Grad verändert das Muster.</p>
+  <label>Kugeln <output id="total"></output>
+    <input id="count" type="range" min="50" max="1500" step="10" value="750">
+  </label>
+  <label>Winkel <output id="degrees"></output>
+    <input id="angle" type="range" min="120" max="150" step="0.01" value="137.51">
+  </label>
+  <button id="spin">Pause</button>
+  <button id="reset">Zurücksetzen</button>
+  <p id="status" role="status">Verbinde mit Python …</p>
+</aside>
+<main><canvas aria-label="3D-Spirale aus Kugeln"></canvas></main>
+<script type="module" src="./scene.js"></script>
+</html>
